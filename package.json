@@ -1,0 +1,52 @@
+{
+  "name": "mu-oops-buffer",
+  "version": "0.1.0",
+  "description": "Capture client-side JS/TS errors and reliably deliver them to a server, with a persistent offline buffer (IndexedDB) and cross-tab locking. Works in pages and service workers.",
+  "license": "GPL-3.0-only",
+  "author": "Vít Peprníček",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/murdej/mu-oops-buffer.git"
+  },
+  "homepage": "https://github.com/murdej/mu-oops-buffer#readme",
+  "bugs": {
+    "url": "https://github.com/murdej/mu-oops-buffer/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "error",
+    "error-reporting",
+    "logging",
+    "offline",
+    "indexeddb",
+    "service-worker",
+    "web-locks"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
